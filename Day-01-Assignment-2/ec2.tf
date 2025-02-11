@@ -20,6 +20,6 @@ resource "aws_instance" "web_server" {
   }
 
   lifecycle {
-    ignore_changes = [ tags, tags_all ]
+    ignore_changes = [tags, tags_all]
   }
 }

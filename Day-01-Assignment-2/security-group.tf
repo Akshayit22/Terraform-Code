@@ -39,6 +39,6 @@ resource "aws_security_group" "web_sg" {
   }
 
   lifecycle {
-    ignore_changes = [ cidr_blocks ]
+    ignore_changes = [ingress]
   }
 }

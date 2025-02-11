@@ -14,6 +14,10 @@ resource "aws_subnet" "public_subnet" {
   tags = {
     Name = "PublicSubnet-${var.vpc_name}"
   }
+
+  lifecycle {
+    ignore_changes = [tags, tags_all]
+  }
 }
 
 resource "aws_internet_gateway" "igw" {

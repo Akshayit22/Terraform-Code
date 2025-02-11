@@ -279,3 +279,62 @@ ec2_public_ip = "18.207.192.17"
 security_group_id = "sg-07a4018dbea475720"
 subnet_id = "subnet-0d4aa9ca23df62078"
 vpc_id = "vpc-09ed3838b790c24fc"
+
+
+
+
+
+
+
+--------------------_________--------_--_----------_----_--_--_--_------------------------
+
+
+> terraform destroy
+
+Plan: 0 to add, 0 to change, 7 to destroy.
+
+Changes to Outputs:
+  - ec2_public_ip     = "18.207.192.17" -> null
+  - security_group_id = "sg-07a4018dbea475720" -> null
+  - subnet_id         = "subnet-0d4aa9ca23df62078" -> null
+  - vpc_id            = "vpc-09ed3838b790c24fc" -> null
+
+Do you really want to destroy all resources?
+  Terraform will destroy all your managed infrastructure, as shown above.
+  There is no undo. Only 'yes' will be accepted to confirm.
+
+  Enter a value: yes
+
+aws_route_table_association.public_association: Destroying... [id=rtbassoc-00eb85848823e840b]
+aws_instance.web_server: Destroying... [id=i-0cdc04ae6c2275a0d]
+aws_route_table_association.public_association: Destruction complete after 2s
+aws_route_table.public_rt: Destroying... [id=rtb-074f5ced9aa79ca07]
+aws_route_table.public_rt: Destruction complete after 2s
+aws_internet_gateway.igw: Destroying... [id=igw-0fcb738d1e377db51]
+aws_instance.web_server: Still destroying... [id=i-0cdc04ae6c2275a0d, 10s elapsed]
+aws_internet_gateway.igw: Still destroying... [id=igw-0fcb738d1e377db51, 10s elapsed]
+aws_instance.web_server: Still destroying... [id=i-0cdc04ae6c2275a0d, 20s elapsed]
+aws_internet_gateway.igw: Still destroying... [id=igw-0fcb738d1e377db51, 20s elapsed]
+aws_instance.web_server: Still destroying... [id=i-0cdc04ae6c2275a0d, 30s elapsed]
+aws_internet_gateway.igw: Still destroying... [id=igw-0fcb738d1e377db51, 30s elapsed]
+aws_instance.web_server: Still destroying... [id=i-0cdc04ae6c2275a0d, 40s elapsed]
+aws_internet_gateway.igw: Still destroying... [id=igw-0fcb738d1e377db51, 40s elapsed]
+aws_instance.web_server: Still destroying... [id=i-0cdc04ae6c2275a0d, 50s elapsed]
+aws_internet_gateway.igw: Still destroying... [id=igw-0fcb738d1e377db51, 50s elapsed]
+aws_internet_gateway.igw: Destruction complete after 54s
+aws_instance.web_server: Still destroying... [id=i-0cdc04ae6c2275a0d, 1m0s elapsed]
+aws_instance.web_server: Destruction complete after 1m7s
+aws_subnet.public_subnet: Destroying... [id=subnet-0d4aa9ca23df62078]
+aws_security_group.web_sg: Destroying... [id=sg-07a4018dbea475720]
+aws_subnet.public_subnet: Destruction complete after 1s
+aws_security_group.web_sg: Destruction complete after 1s
+aws_vpc.main_vpc: Destroying... [id=vpc-09ed3838b790c24fc]
+aws_vpc.main_vpc: Destruction complete after 1s
+
+Destroy complete! Resources: 7 destroyed.
+
+
+
+
+
+
