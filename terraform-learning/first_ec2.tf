@@ -1,8 +1,18 @@
-provider "aws" {
-  region     = "us-east-1"
+terraform {
+  required_version = ">= 1.6.0"
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = ">= 5.0"
+    }
+  }
 }
 
+provider "aws" {
+  region = "us-east-1"
+}
 
+/*
 # EC2 instance
 resource "aws_instance" "myec2fromterraform" {
   ami             = "ami-085ad6ae776d8f09c"
@@ -17,8 +27,12 @@ resource "aws_instance" "myec2fromterraform" {
     Name = "MyTerraformEC2-AKT"
   }
 }
-
+*/
 
 resource "aws_iam_user" "demouser" {
   name = "terraform-user"
+}
+
+resource "time_sleep" "wait_150_seconds" {
+  create_duration = "151s"
 }

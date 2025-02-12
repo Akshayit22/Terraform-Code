@@ -16,6 +16,7 @@ variable "db_username" {
 
 variable "db_password" {
   default = "SuperSecurePassword!"
+  sensitive = true
 }
 
 variable "db_instance_class" {
