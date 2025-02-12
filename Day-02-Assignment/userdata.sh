@@ -14,7 +14,7 @@ cat <<EOF > /var/www/html/index.html
     <title>Welcome to Akshay's Web Server</title>
 </head>
 <body>
-    <h1>Deployed via Terraform ASG!</h1>
+    <h1>Deployed via Terraform ASG! --> $(hostname -f)</h1>
     <p>Instance ID: $(curl -s http://169.254.169.254/latest/meta-data/instance-id)</p>
     <p>Private IP: $(curl -s http://169.254.169.254/latest/meta-data/local-ipv4)</p>
 </body>

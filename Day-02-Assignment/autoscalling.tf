@@ -10,5 +10,10 @@ resource "aws_autoscaling_group" "asg" {
     version = "$Latest"
   }
 
+
   target_group_arns = [aws_lb_target_group.tg.arn]
+
+  lifecycle {
+    ignore_changes = [tag]
+  }
 }

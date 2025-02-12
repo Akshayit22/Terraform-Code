@@ -1,0 +1,321 @@
+~/Documents/DevOps Traning/Terraform/Day-02-Assignment main +8 !3 ❯ terraform apply -auto-approve                                                          11:59:23
+data.aws_availability_zones.available: Reading...
+data.aws_ami.amazon_linux_2023: Reading...
+aws_vpc.main: Refreshing state... [id=vpc-0e5a096fe818b97b1]
+data.aws_availability_zones.available: Read complete after 1s [id=us-west-2]
+data.aws_ami.amazon_linux_2023: Read complete after 2s [id=ami-0c2df7494f9cfb9cd]
+aws_internet_gateway.gw: Refreshing state... [id=igw-0d57e36432c8ca26e]
+aws_route_table.private_2: Refreshing state... [id=rtb-07f1f7ac8114f9311]
+aws_security_group.alb_sg: Refreshing state... [id=sg-06e06599711d04a95]
+aws_subnet.private[1]: Refreshing state... [id=subnet-07a12e366479b1435]
+aws_subnet.private[0]: Refreshing state... [id=subnet-0dc046f831954195b]
+aws_subnet.public[1]: Refreshing state... [id=subnet-0b415764ce0829853]
+aws_route_table.private_1: Refreshing state... [id=rtb-0f74715e45c773c3d]
+aws_subnet.public[0]: Refreshing state... [id=subnet-0f12543d06ac2673d]
+aws_lb_target_group.tg: Refreshing state... [id=arn:aws:elasticloadbalancing:us-west-2:590852515231:targetgroup/tg-akshay/99f60df0e660db9d]
+aws_route_table.public: Refreshing state... [id=rtb-0aee28e80f31ec28d]
+aws_security_group.ec2_sg: Refreshing state... [id=sg-0d3178c3abbcb41e4]
+aws_route_table_association.private_2: Refreshing state... [id=rtbassoc-00aa50cf80c1a9afc]
+aws_route_table_association.private_1: Refreshing state... [id=rtbassoc-02a39a8d74e16791a]
+aws_lb.main: Refreshing state... [id=arn:aws:elasticloadbalancing:us-west-2:590852515231:loadbalancer/app/alb-akshay/9ec31df1511da90d]
+aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-0fe1945c8ae854514]
+aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-0875897ee0b1cec5a]
+aws_security_group.rds_sg: Refreshing state... [id=sg-0262be5ac4ce6c1bf]
+aws_launch_template.ec2_template: Refreshing state... [id=lt-087c464c484f8ef44]
+aws_lb_listener.http: Refreshing state... [id=arn:aws:elasticloadbalancing:us-west-2:590852515231:listener/app/alb-akshay/9ec31df1511da90d/c27b7f243ad99ff3]
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
+  + create
+  ~ update in-place
+
+Terraform will perform the following actions:
+
+  # aws_autoscaling_group.asg will be created
+  + resource "aws_autoscaling_group" "asg" {
+      + arn                              = (known after apply)
+      + availability_zones               = (known after apply)
+      + default_cooldown                 = (known after apply)
+      + desired_capacity                 = 1
+      + force_delete                     = false
+      + force_delete_warm_pool           = false
+      + health_check_grace_period        = 300
+      + health_check_type                = (known after apply)
+      + id                               = (known after apply)
+      + ignore_failed_scaling_activities = false
+      + load_balancers                   = (known after apply)
+      + max_size                         = 2
+      + metrics_granularity              = "1Minute"
+      + min_size                         = 1
+      + name                             = (known after apply)
+      + name_prefix                      = (known after apply)
+      + predicted_capacity               = (known after apply)
+      + protect_from_scale_in            = false
+      + service_linked_role_arn          = (known after apply)
+      + target_group_arns                = [
+          + "arn:aws:elasticloadbalancing:us-west-2:590852515231:targetgroup/tg-akshay/99f60df0e660db9d",
+        ]
+      + vpc_zone_identifier              = [
+          + "subnet-0b415764ce0829853",
+          + "subnet-0f12543d06ac2673d",
+        ]
+      + wait_for_capacity_timeout        = "10m"
+      + warm_pool_size                   = (known after apply)
+
+      + availability_zone_distribution (known after apply)
+
+      + launch_template {
+          + id      = "lt-087c464c484f8ef44"
+          + name    = (known after apply)
+          + version = "$Latest"
+        }
+
+      + mixed_instances_policy (known after apply)
+
+      + traffic_source (known after apply)
+    }
+
+  # aws_autoscaling_policy.scale_in will be created
+  + resource "aws_autoscaling_policy" "scale_in" {
+      + adjustment_type         = "ChangeInCapacity"
+      + arn                     = (known after apply)
+      + autoscaling_group_name  = (known after apply)
+      + cooldown                = 300
+      + enabled                 = true
+      + id                      = (known after apply)
+      + metric_aggregation_type = (known after apply)
+      + name                    = "scale-in"
+      + policy_type             = "SimpleScaling"
+      + scaling_adjustment      = -1
+    }
+
+  # aws_autoscaling_policy.scale_out will be created
+  + resource "aws_autoscaling_policy" "scale_out" {
+      + adjustment_type         = "ChangeInCapacity"
+      + arn                     = (known after apply)
+      + autoscaling_group_name  = (known after apply)
+      + cooldown                = 300
+      + enabled                 = true
+      + id                      = (known after apply)
+      + metric_aggregation_type = (known after apply)
+      + name                    = "scale-out"
+      + policy_type             = "SimpleScaling"
+      + scaling_adjustment      = 1
+    }
+
+  # aws_launch_template.ec2_template will be updated in-place
+  ~ resource "aws_launch_template" "ec2_template" {
+        id                                   = "lt-087c464c484f8ef44"
+      ~ key_name                             = "akshay-dev-use1" -> "akshay-devops"
+      ~ latest_version                       = 1 -> (known after apply)
+        name                                 = "web-server-template-akshay"
+        tags                                 = {}
+        # (16 unchanged attributes hidden)
+
+        # (2 unchanged blocks hidden)
+    }
+
+Plan: 3 to add, 1 to change, 0 to destroy.
+
+Changes to Outputs:
+  + asg_name        = (known after apply)
+aws_launch_template.ec2_template: Modifying... [id=lt-087c464c484f8ef44]
+aws_launch_template.ec2_template: Modifications complete after 9s [id=lt-087c464c484f8ef44]
+aws_autoscaling_group.asg: Creating...
+aws_autoscaling_group.asg: Still creating... [10s elapsed]
+aws_autoscaling_group.asg: Creation complete after 15s [id=terraform-20250212062943639700000002]
+aws_autoscaling_policy.scale_out: Creating...
+aws_autoscaling_policy.scale_in: Creating...
+aws_autoscaling_policy.scale_in: Creation complete after 2s [id=scale-in]
+aws_autoscaling_policy.scale_out: Creation complete after 2s [id=scale-out]
+
+Apply complete! Resources: 3 added, 1 changed, 0 destroyed.
+
+Outputs:
+
+alb_dns_name = "alb-akshay-8384631.us-west-2.elb.amazonaws.com"
+asg_name = "terraform-20250212062943639700000002"
+private_subnets = [
+  "subnet-0dc046f831954195b",
+  "subnet-07a12e366479b1435",
+]
+public_subnets = [
+  "subnet-0f12543d06ac2673d",
+  "subnet-0b415764ce0829853",
+]
+vpc_id = "vpc-0e5a096fe818b97b1"
+
+
+RDS :
+ terraform apply -auto-approve                                                      12s 12:04:52
+data.aws_availability_zones.available: Reading...
+data.aws_ami.amazon_linux_2023: Reading...
+aws_vpc.main: Refreshing state... [id=vpc-0e5a096fe818b97b1]
+data.aws_availability_zones.available: Read complete after 2s [id=us-west-2]
+data.aws_ami.amazon_linux_2023: Read complete after 2s [id=ami-0c2df7494f9cfb9cd]
+aws_internet_gateway.gw: Refreshing state... [id=igw-0d57e36432c8ca26e]
+aws_route_table.private_2: Refreshing state... [id=rtb-07f1f7ac8114f9311]
+aws_route_table.private_1: Refreshing state... [id=rtb-0f74715e45c773c3d]
+aws_subnet.public[1]: Refreshing state... [id=subnet-0b415764ce0829853]
+aws_subnet.private[0]: Refreshing state... [id=subnet-0dc046f831954195b]
+aws_lb_target_group.tg: Refreshing state... [id=arn:aws:elasticloadbalancing:us-west-2:590852515231:targetgroup/tg-akshay/99f60df0e660db9d]
+aws_subnet.public[0]: Refreshing state... [id=subnet-0f12543d06ac2673d]
+aws_security_group.alb_sg: Refreshing state... [id=sg-06e06599711d04a95]
+aws_subnet.private[1]: Refreshing state... [id=subnet-07a12e366479b1435]
+aws_route_table.public: Refreshing state... [id=rtb-0aee28e80f31ec28d]
+aws_route_table_association.private_1: Refreshing state... [id=rtbassoc-02a39a8d74e16791a]
+aws_route_table_association.private_2: Refreshing state... [id=rtbassoc-00aa50cf80c1a9afc]
+aws_security_group.ec2_sg: Refreshing state... [id=sg-0d3178c3abbcb41e4]
+aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-0875897ee0b1cec5a]
+aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-0fe1945c8ae854514]
+aws_lb.main: Refreshing state... [id=arn:aws:elasticloadbalancing:us-west-2:590852515231:loadbalancer/app/alb-akshay/9ec31df1511da90d]
+aws_security_group.rds_sg: Refreshing state... [id=sg-0262be5ac4ce6c1bf]
+aws_launch_template.ec2_template: Refreshing state... [id=lt-087c464c484f8ef44]
+aws_autoscaling_group.asg: Refreshing state... [id=terraform-20250212062943639700000002]
+aws_lb_listener.http: Refreshing state... [id=arn:aws:elasticloadbalancing:us-west-2:590852515231:listener/app/alb-akshay/9ec31df1511da90d/c27b7f243ad99ff3]
+aws_autoscaling_policy.scale_out: Refreshing state... [id=scale-out]
+aws_autoscaling_policy.scale_in: Refreshing state... [id=scale-in]
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # aws_db_instance.mysql will be created
+  + resource "aws_db_instance" "mysql" {
+      + address                               = (known after apply)
+      + allocated_storage                     = 20
+      + apply_immediately                     = false
+      + arn                                   = (known after apply)
+      + auto_minor_version_upgrade            = true
+      + availability_zone                     = (known after apply)
+      + backup_retention_period               = (known after apply)
+      + backup_target                         = (known after apply)
+      + backup_window                         = (known after apply)
+      + ca_cert_identifier                    = (known after apply)
+      + character_set_name                    = (known after apply)
+      + copy_tags_to_snapshot                 = false
+      + db_name                               = "akshay_mysql_db"
+      + db_subnet_group_name                  = "db-subnet-group-akshay"
+      + dedicated_log_volume                  = false
+      + delete_automated_backups              = true
+      + domain_fqdn                           = (known after apply)
+      + endpoint                              = (known after apply)
+      + engine                                = "mysql"
+      + engine_lifecycle_support              = (known after apply)
+      + engine_version                        = (known after apply)
+      + engine_version_actual                 = (known after apply)
+      + hosted_zone_id                        = (known after apply)
+      + id                                    = (known after apply)
+      + identifier                            = "mysql-rds-akshay"
+      + identifier_prefix                     = (known after apply)
+      + instance_class                        = "db.t3.micro"
+      + iops                                  = (known after apply)
+      + kms_key_id                            = (known after apply)
+      + latest_restorable_time                = (known after apply)
+      + license_model                         = (known after apply)
+      + listener_endpoint                     = (known after apply)
+      + maintenance_window                    = (known after apply)
+      + master_user_secret                    = (known after apply)
+      + master_user_secret_kms_key_id         = (known after apply)
+      + monitoring_interval                   = 0
+      + monitoring_role_arn                   = (known after apply)
+      + multi_az                              = (known after apply)
+      + nchar_character_set_name              = (known after apply)
+      + network_type                          = (known after apply)
+      + option_group_name                     = (known after apply)
+      + parameter_group_name                  = (known after apply)
+      + password                              = (sensitive value)
+      + performance_insights_enabled          = false
+      + performance_insights_kms_key_id       = (known after apply)
+      + performance_insights_retention_period = (known after apply)
+      + port                                  = (known after apply)
+      + publicly_accessible                   = false
+      + replica_mode                          = (known after apply)
+      + replicas                              = (known after apply)
+      + resource_id                           = (known after apply)
+      + skip_final_snapshot                   = true
+      + snapshot_identifier                   = (known after apply)
+      + status                                = (known after apply)
+      + storage_throughput                    = (known after apply)
+      + storage_type                          = (known after apply)
+      + tags                                  = {
+          + "Name" = "rds-mysql-akshay"
+        }
+      + tags_all                              = {
+          + "Name" = "rds-mysql-akshay"
+        }
+      + timezone                              = (known after apply)
+      + username                              = "admin"
+      + vpc_security_group_ids                = [
+          + "sg-0262be5ac4ce6c1bf",
+        ]
+    }
+
+  # aws_db_subnet_group.db_subnet_group will be created
+  + resource "aws_db_subnet_group" "db_subnet_group" {
+      + arn                     = (known after apply)
+      + description             = "Managed by Terraform"
+      + id                      = (known after apply)
+      + name                    = "db-subnet-group-akshay"
+      + name_prefix             = (known after apply)
+      + subnet_ids              = [
+          + "subnet-07a12e366479b1435",
+          + "subnet-0dc046f831954195b",
+        ]
+      + supported_network_types = (known after apply)
+      + tags                    = {
+          + "Name" = "rds-subnet-group-akshay"
+        }
+      + tags_all                = {
+          + "Name" = "rds-subnet-group-akshay"
+        }
+      + vpc_id                  = (known after apply)
+    }
+
+Plan: 2 to add, 0 to change, 0 to destroy.
+aws_db_subnet_group.db_subnet_group: Creating...
+aws_db_subnet_group.db_subnet_group: Creation complete after 3s [id=db-subnet-group-akshay]
+aws_db_instance.mysql: Creating...
+aws_db_instance.mysql: Still creating... [10s elapsed]
+aws_db_instance.mysql: Still creating... [20s elapsed]
+aws_db_instance.mysql: Still creating... [30s elapsed]
+aws_db_instance.mysql: Still creating... [40s elapsed]
+aws_db_instance.mysql: Still creating... [50s elapsed]
+aws_db_instance.mysql: Still creating... [1m0s elapsed]
+aws_db_instance.mysql: Still creating... [1m10s elapsed]
+aws_db_instance.mysql: Still creating... [1m20s elapsed]
+aws_db_instance.mysql: Still creating... [1m30s elapsed]
+aws_db_instance.mysql: Still creating... [1m40s elapsed]
+aws_db_instance.mysql: Still creating... [1m50s elapsed]
+aws_db_instance.mysql: Still creating... [2m0s elapsed]
+aws_db_instance.mysql: Still creating... [2m10s elapsed]
+aws_db_instance.mysql: Still creating... [2m20s elapsed]
+aws_db_instance.mysql: Still creating... [2m30s elapsed]
+aws_db_instance.mysql: Still creating... [2m40s elapsed]
+aws_db_instance.mysql: Still creating... [2m50s elapsed]
+aws_db_instance.mysql: Still creating... [3m0s elapsed]
+aws_db_instance.mysql: Still creating... [3m10s elapsed]
+aws_db_instance.mysql: Still creating... [3m20s elapsed]
+aws_db_instance.mysql: Still creating... [3m30s elapsed]
+aws_db_instance.mysql: Still creating... [3m40s elapsed]
+aws_db_instance.mysql: Still creating... [3m50s elapsed]
+aws_db_instance.mysql: Still creating... [4m0s elapsed]
+aws_db_instance.mysql: Still creating... [4m10s elapsed]
+aws_db_instance.mysql: Creation complete after 4m19s [id=db-V6G4R3R5U54EYDP3XIU7BT2GO4]
+
+Apply complete! Resources: 2 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+alb_dns_name = "alb-akshay-8384631.us-west-2.elb.amazonaws.com"
+asg_name = "terraform-20250212062943639700000002"
+private_subnets = [
+  "subnet-0dc046f831954195b",
+  "subnet-07a12e366479b1435",
+]
+public_subnets = [
+  "subnet-0f12543d06ac2673d",
+  "subnet-0b415764ce0829853",
+]
+vpc_id = "vpc-0e5a096fe818b97b1"
+~/Doc/DevOps Traning/Terraform/Day-02-Assignment main +8 !6 ❯                                                                                       4m 34s 12:09:46

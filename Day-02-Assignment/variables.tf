@@ -28,7 +28,7 @@ variable "db_name" {
 
 variable "key_name" {
   description = "EC2 Key Pair"
-  default     = "my-key"
+  default     = "akshay-devops"
 }
 
 variable "my_ip" {

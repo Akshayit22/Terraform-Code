@@ -1,6 +1,12 @@
+
 resource "aws_db_subnet_group" "db_subnet_group" {
   name       = "db-subnet-group-${var.owner}"
   subnet_ids = aws_subnet.private[*].id
+
+  tags = {
+    Name = "rds-subnet-group-${var.owner}"
+  }
+
   lifecycle {
     ignore_changes = [tags]
   }
@@ -20,8 +26,11 @@ resource "aws_db_instance" "mysql" {
   db_subnet_group_name   = aws_db_subnet_group.db_subnet_group.name
   vpc_security_group_ids = [aws_security_group.rds_sg.id]
 
+  tags = {
+    Name = "rds-mysql-${var.owner}"
+  }
+
   lifecycle {
     ignore_changes = [tags]
   }
 }
-
