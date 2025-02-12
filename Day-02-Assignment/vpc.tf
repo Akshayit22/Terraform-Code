@@ -1,12 +1,12 @@
 resource "aws_vpc" "main" {
   cidr_block = var.vpc_cidr
 
-  lifecycle {
-    ignore_changes = [tags]
-  }
-
   tags = {
     Name = "ak-cft-VPC"
+  }
+
+  lifecycle {
+    ignore_changes = [tags]
   }
 }
 
@@ -19,5 +19,9 @@ resource "aws_internet_gateway" "gw" {
 
   tags = {
     Name = "igw-${var.owner}"
+  }
+
+  lifecycle {
+    ignore_changes = [tags]
   }
 }

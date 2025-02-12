@@ -5,12 +5,13 @@ resource "aws_subnet" "public" {
   map_public_ip_on_launch = true
   availability_zone       = element(data.aws_availability_zones.available.names, count.index)
 
-  lifecycle {
-    ignore_changes = [tags]
-  }
 
   tags = {
     Name = "public-subnet-${count.index}-${var.owner}"
+  }
+
+  lifecycle {
+    ignore_changes = [tags]
   }
 }
 
@@ -20,12 +21,12 @@ resource "aws_subnet" "private" {
   cidr_block        = var.private_subnet_cidrs[count.index]
   availability_zone = element(data.aws_availability_zones.available.names, count.index)
 
-  lifecycle {
-    ignore_changes = [tags]
-  }
-
   tags = {
     Name = "private-subnet-${count.index}-${var.owner}"
+  }
+
+  lifecycle {
+    ignore_changes = [tags]
   }
 }
 

@@ -4,6 +4,14 @@ resource "aws_lb" "main" {
   load_balancer_type = "application"
   security_groups    = [aws_security_group.alb_sg.id]
   subnets            = aws_subnet.public[*].id
+
+  tags = {
+    Name = "alb-${var.owner}"
+  }
+
+  lifecycle {
+    ignore_changes = [tags]
+  }
 }
 
 resource "aws_lb_target_group" "tg" {
