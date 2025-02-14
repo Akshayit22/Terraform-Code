@@ -15,7 +15,6 @@ variable "db_username" {
 }
 
 variable "db_password" {
-  default = "SuperSecurePassword!"
   sensitive = true
 }
 
@@ -29,12 +28,10 @@ variable "db_name" {
 
 variable "key_name" {
   description = "EC2 Key Pair"
-  default     = "akshay-devops"
 }
 
 variable "my_ip" {
   description = "Your public IP for SSH access"
-  default     = "122.164.80.74/32"
 }
 
 # ---
