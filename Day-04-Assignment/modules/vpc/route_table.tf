@@ -8,7 +8,7 @@ resource "aws_route_table" "public" {
   }
 
   tags = {
-    Name = "public-rt"
+    Name        = "public-rt"
     Environment = "training"
   }
 
@@ -29,7 +29,7 @@ resource "aws_route_table" "private_1" {
   vpc_id = aws_vpc.main.id
 
   tags = {
-    Name = "private-rt"
+    Name        = "private-rt"
     Environment = "training"
   }
 

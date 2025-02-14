@@ -13,12 +13,12 @@ provider "aws" {
 }
 
 provider "aws" {
-    alias = "Oregon"
+  alias  = "Oregon"
   region = "us-weat-2"
 }
 
 provider "aws" {
-    alias = "Mumbai"
+  alias  = "Mumbai"
   region = "ap-south-1"
 }
 

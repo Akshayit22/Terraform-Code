@@ -4,7 +4,7 @@ resource "aws_db_subnet_group" "db_subnet_group" {
   subnet_ids = var.private_subnet_id
 
   tags = {
-    Name = "rds-subnet-group"
+    Name        = "rds-subnet-group"
     Environment = "training"
   }
 
@@ -28,7 +28,7 @@ resource "aws_db_instance" "mysql" {
   vpc_security_group_ids = [var.db_security_group]
 
   tags = {
-    Name = "rds-mysql"
+    Name        = "rds-mysql"
     Environment = "training"
   }
 

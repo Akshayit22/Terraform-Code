@@ -2,9 +2,9 @@ resource "aws_security_group" "ec2_sg" {
   vpc_id = var.vpc_id
 
   ingress {
-    from_port       = 80
-    to_port         = 80
-    protocol        = "tcp"
+    from_port   = 80
+    to_port     = 80
+    protocol    = "tcp"
     cidr_blocks = ["0.0.0.0/0"]
   }
 
@@ -23,7 +23,7 @@ resource "aws_security_group" "ec2_sg" {
   }
 
   tags = {
-    Name = "ec2-sg"
+    Name        = "ec2-sg"
     Environment = "training"
   }
 
@@ -50,7 +50,7 @@ resource "aws_security_group" "rds_sg" {
   }
 
   tags = {
-    Name = "rds-sg"
+    Name        = "rds-sg"
     Environment = "training"
   }
 
