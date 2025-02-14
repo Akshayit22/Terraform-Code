@@ -51,11 +51,11 @@ No modules.
 | <a name="input_aws_region"></a> [aws\_region](#input\_aws\_region) | n/a | `string` | `"us-west-2"` | no |
 | <a name="input_db_instance_class"></a> [db\_instance\_class](#input\_db\_instance\_class) | n/a | `string` | `"db.t3.micro"` | no |
 | <a name="input_db_name"></a> [db\_name](#input\_db\_name) | n/a | `string` | `"mydatabase"` | no |
-| <a name="input_db_password"></a> [db\_password](#input\_db\_password) | n/a | `string` | `"SuperSecurePassword!"` | no |
+| <a name="input_db_password"></a> [db\_password](#input\_db\_password) | n/a | `any` | n/a | yes |
 | <a name="input_db_username"></a> [db\_username](#input\_db\_username) | n/a | `string` | `"admin"` | no |
 | <a name="input_instance_type"></a> [instance\_type](#input\_instance\_type) | n/a | `string` | `"t2.micro"` | no |
-| <a name="input_key_name"></a> [key\_name](#input\_key\_name) | EC2 Key Pair | `string` | `"akshay-devops"` | no |
-| <a name="input_my_ip"></a> [my\_ip](#input\_my\_ip) | Your public IP for SSH access | `string` | `"122.164.80.74/32"` | no |
+| <a name="input_key_name"></a> [key\_name](#input\_key\_name) | EC2 Key Pair | `any` | n/a | yes |
+| <a name="input_my_ip"></a> [my\_ip](#input\_my\_ip) | Your public IP for SSH access | `any` | n/a | yes |
 | <a name="input_owner"></a> [owner](#input\_owner) | n/a | `string` | `"akshay"` | no |
 | <a name="input_private_subnet_cidrs"></a> [private\_subnet\_cidrs](#input\_private\_subnet\_cidrs) | n/a | `list(string)` | <pre>[<br/>  "10.0.3.0/24",<br/>  "10.0.4.0/24"<br/>]</pre> | no |
 | <a name="input_public_subnet_cidrs"></a> [public\_subnet\_cidrs](#input\_public\_subnet\_cidrs) | n/a | `list(string)` | <pre>[<br/>  "10.0.1.0/24",<br/>  "10.0.2.0/24"<br/>]</pre> | no |
