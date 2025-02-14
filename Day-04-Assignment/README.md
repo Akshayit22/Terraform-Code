@@ -12,11 +12,10 @@ No providers.
 
 | Name | Source | Version |
 |------|--------|---------|
-| <a name="module_ec2"></a> [ec2](#module\_ec2) | ./modules/ec2 | n/a |
-| <a name="module_rds"></a> [rds](#module\_rds) | ./modules/rds | n/a |
-| <a name="module_security_group"></a> [security\_group](#module\_security\_group) | ./modules/security_groups | n/a |
-| <a name="module_vpc"></a> [vpc](#module\_vpc) | ./modules/vpc | n/a |
-
+| [ec2](./Day-04-Assignment/modules/ec2) | `./modules/ec2` | n/a |
+| [rds](./Day-04-Assignment/modules/rds) | `./modules/rds` | n/a |
+| [security_group](./Day-04-Assignment/modules/security_groups) | `./modules/security_groups` | n/a |
+| [vpc](./Day-04-Assignment/modules/vpc) | `./modules/vpc` | n/a |
 ## Resources
 
 No resources.
