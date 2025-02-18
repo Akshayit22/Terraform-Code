@@ -1,3 +1,4 @@
+/*
 variable "dynamodb_table_name" {
   default = "akshay-terraform-state-locking"
 }
@@ -21,3 +22,4 @@ resource "aws_dynamodb_table" "terraform_locks" {
     ignore_changes = [tags]
   }
 }
+*/
