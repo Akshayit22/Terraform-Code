@@ -44,9 +44,6 @@ terraform_plan:
     - aks-terraform-runner
   script:
     - terraform plan -var-file="envs/$ENV_NAME.tfvars"
-  artifacts:
-    paths:
-      - plan.out
  
 terraform_apply:
   stage: terraform_apply
