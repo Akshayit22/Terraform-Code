@@ -1,40 +1,60 @@
+variables:
+  AWS_REGION: "us-east-1"
+  TF_STATE_BUCKET: "akshay-s3-bucket-terraform"
+  TF_DYNAMODB_TABLE: "akshay-terraform-state-locking"
+  TF_ENV: "${CI_COMMIT_REF_NAME}"
+ 
+stages:
+  - init
+  # - terraform_init
+  # - terraform_plan
+  # - terraform_apply
+ 
+cache:
+  key: "${CI_COMMIT_REF_SLUG}"
+  paths:
+    - .terraform/terraform-cicd
+    - .terraform.lock.hcl
+ 
+before_script:
+  - cd terraform-cicd
+  - export ENV_NAME=$(echo "$TF_ENV" | sed 's/[^a-zA-Z0-9]//g')
+  - terraform --version
+  - aws --version
 
-stages:          # List of stages for jobs, and their order of execution
-  - build
-  - test
-  - deploy
-
-build-job:       # This job runs in the build stage, which runs first.
-  stage: build
-  script:
-    - echo "Compiling the code..."
-    - mkdir build
-    - echo "Compile complete." > build/index.html 
-  artifacts:
-    paths:
-      - build/
-
-unit-test-job:   # This job runs in the test stage.
-  stage: test    # It only starts when the job in the build stage completes successfully.
-  script:
-    - echo "Running unit tests... This will take about 60 seconds."
-    - sleep 10
-    - echo "Code coverage is 90%"
-    - grep Compile build/index.html
-
-lint-test-job:   # This job also runs in the test stage.
-  stage: test    # It can run at the same time as unit-test-job (in parallel).
-  script:
-    - echo "Linting code... This will take about 10 seconds."
-    - sleep 10
-    - echo "No lint issues found."
-
-deploy-job:      # This job runs in the deploy stage.
-  stage: deploy  # It only runs when *both* jobs in the test stage complete successfully.
-  environment: production
+init:
+  stage: init
   tags:
     - aks-terraform-runner
-  script:
-    - echo "Deploying application..."
-    - echo "Application successfully deployed."
-    - cp build/index.html /var/www/html
+  scipt:
+    - echo "Current branch :${TF_ENV}"
+    - echo "branch :${CI_COMMIT_BRANCH}"
+    - echo "branch :${CI_COMMIT_REF_NAME}"
+    - echo "env :${ENV_NAME}"
+    - ls
+
+# terraform_init:
+#   stage: terraform_init
+#   tags:
+#     - aks-terraform-runner
+#   script:
+#     - terraform init -backend-config="bucket=${TF_STATE_BUCKET}" -backend-config="key=terraform_gitlab_pipeline/${ENV_NAME}/terraform.tfstate" -backend-config="region=${AWS_REGION}"
+#     # -backend-config="dynamodb_table=${TF_DYNAMODB_TABLE}"
+ 
+# terraform_plan:
+#   stage: terraform_plan
+#   tags:
+#     - aks-terraform-runner
+#   script:
+#     - terraform plan -var-file="envs/$ENV_NAME.tfvars"
+#   artifacts:
+#     paths:
+#       - plan.out
+ 
+# terraform_apply:
+#   stage: terraform_apply
+#   tags:
+#     - aks-terraform-runner
+#   script:
+#     - terraform apply -auto-approve -var-file="envs/$ENV_NAME.tfvars"
+#   when: manual
