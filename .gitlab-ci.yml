@@ -13,8 +13,8 @@ stages:
 cache:
   key: "${CI_COMMIT_REF_SLUG}"
   paths:
-    - .terraform/terraform-cicd
-    - .terraform.lock.hcl
+    - terraform-cicd/.terraform/
+    - terraform-cicd/.terraform.lock.hcl
  
 before_script:
   - cd terraform-cicd
