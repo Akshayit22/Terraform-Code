@@ -6,9 +6,9 @@ variables:
  
 stages:
   - init
-  # - terraform_init
-  # - terraform_plan
-  # - terraform_apply
+  - terraform_init
+  - terraform_plan
+  - terraform_apply
  
 cache:
   key: "${CI_COMMIT_REF_SLUG}"
@@ -33,28 +33,28 @@ init:
     - echo "env :${ENV_NAME}"
     - ls
 
-# terraform_init:
-#   stage: terraform_init
-#   tags:
-#     - aks-terraform-runner
-#   script:
-#     - terraform init -backend-config="bucket=${TF_STATE_BUCKET}" -backend-config="key=terraform_gitlab_pipeline/${ENV_NAME}/terraform.tfstate" -backend-config="region=${AWS_REGION}"
-#     # -backend-config="dynamodb_table=${TF_DYNAMODB_TABLE}"
+terraform_init:
+  stage: terraform_init
+  tags:
+    - aks-terraform-runner
+  script:
+    - terraform init -backend-config="bucket=${TF_STATE_BUCKET}" -backend-config="key=terraform_gitlab_pipeline/${ENV_NAME}/terraform.tfstate" -backend-config="region=${AWS_REGION}"
+    # -backend-config="dynamodb_table=${TF_DYNAMODB_TABLE}"
  
-# terraform_plan:
-#   stage: terraform_plan
-#   tags:
-#     - aks-terraform-runner
-#   script:
-#     - terraform plan -var-file="envs/$ENV_NAME.tfvars"
-#   artifacts:
-#     paths:
-#       - plan.out
+terraform_plan:
+  stage: terraform_plan
+  tags:
+    - aks-terraform-runner
+  script:
+    - terraform plan -var-file="envs/$ENV_NAME.tfvars"
+  artifacts:
+    paths:
+      - plan.out
  
-# terraform_apply:
-#   stage: terraform_apply
-#   tags:
-#     - aks-terraform-runner
-#   script:
-#     - terraform apply -auto-approve -var-file="envs/$ENV_NAME.tfvars"
-#   when: manual
+terraform_apply:
+  stage: terraform_apply
+  tags:
+    - aks-terraform-runner
+  script:
+    - terraform apply -auto-approve -var-file="envs/$ENV_NAME.tfvars"
+  when: manual
