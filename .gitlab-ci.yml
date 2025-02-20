@@ -9,6 +9,7 @@ stages:
   - terraform_init
   - terraform_plan
   - terraform_apply
+  - terraform_destroy
  
 cache:
   key: "${CI_COMMIT_REF_SLUG}"
@@ -58,3 +59,10 @@ terraform_apply:
   script:
     - terraform apply -auto-approve -var-file="envs/$ENV_NAME.tfvars"
   when: manual
+
+terraform_destroy:
+  stage: terraform_destroy
+  tags:
+    - aks-terraform-runner
+  script:
+    - terraform destroy -auto-approve -var-file="envs/$ENV_NAME.tfvars"
