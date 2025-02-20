@@ -64,5 +64,4 @@ terraform_destroy:
     - aks-terraform-runner
   script:
     - terraform destroy -auto-approve -var-file="$VAR_FILE"
-  dependencies:
-    - terraform_apply
+  when: manual
