@@ -2,7 +2,7 @@ variables:
   AWS_REGION: "us-east-1"
   TF_STATE_BUCKET: "akshay-s3-bucket-terraform"
   TF_DYNAMODB_TABLE: "akshay-terraform-state-locking"
-   
+
 stages:
   - init
   - terraform_init
@@ -63,7 +63,6 @@ terraform_destroy:
   tags:
     - aks-terraform-runner
   script:
-    - terraform destroy -auto-approve -var-file="$VAR_FILE""
-  when: manual
+    - terraform destroy -auto-approve -var-file="$VAR_FILE"
   dependencies:
     - terraform_apply
