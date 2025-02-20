@@ -20,6 +20,7 @@ cache:
 before_script:
   - cd terraform-cicd
   - export ENV_NAME=$(echo "$TF_ENV" | sed 's/[^a-zA-Z0-9]//g')
+  - aws s3 cp s3://my-config-bucket/envs/${ENV_NAME}.tfvars envs/${ENV_NAME}.tfvars
   - terraform --version
   - aws --version
 
