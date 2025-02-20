@@ -2,8 +2,7 @@ variables:
   AWS_REGION: "us-east-1"
   TF_STATE_BUCKET: "akshay-s3-bucket-terraform"
   TF_DYNAMODB_TABLE: "akshay-terraform-state-locking"
-  TF_ENV: "${CI_COMMIT_REF_NAME}"
- 
+   
 stages:
   - init
   - terraform_init
@@ -19,7 +18,7 @@ cache:
  
 before_script:
   - cd terraform-cicd
-  - export ENV_NAME=$(echo "$TF_ENV" | sed 's/[^a-zA-Z0-9]//g')
+  - export VAR_FILE=$([ "$CI_COMMIT_REF_NAME" = "main" ] && echo "envs/dev.tfvars" || echo "envs/${CI_COMMIT_BRANCH}.tfvars")
   - terraform --version
   - aws --version
 
@@ -28,14 +27,14 @@ init:
   tags:
     - aks-terraform-runner
   script:
-    - echo "Current branch :${TF_ENV}"
+    - echo "Current branch :${CI_COMMIT_BRANCH}"
 
 terraform_init:
   stage: terraform_init
   tags:
     - aks-terraform-runner
   script:
-    - terraform init -backend-config="bucket=${TF_STATE_BUCKET}" -backend-config="key=terraform_gitlab_pipeline/${ENV_NAME}/terraform.tfstate" -backend-config="region=${AWS_REGION}"
+    - terraform init -backend-config="bucket=${TF_STATE_BUCKET}" -backend-config="key=terraform_gitlab_pipeline/${CI_COMMIT_BRANCH}/terraform.tfstate" -backend-config="region=${AWS_REGION}"
     # -backend-config="dynamodb_table=${TF_DYNAMODB_TABLE}"
  
 terraform_plan:
@@ -43,7 +42,8 @@ terraform_plan:
   tags:
     - aks-terraform-runner
   script:
-    - terraform plan -var-file="envs/$ENV_NAME.tfvars"
+    - terraform plan -var-file="$VAR_FILE" -out=plan.out
+    # - terraform plan -var-file="$VAR_FILE"
   artifacts:
     paths:
       - plan.out
@@ -53,13 +53,17 @@ terraform_apply:
   tags:
     - aks-terraform-runner
   script:
-    - terraform apply -auto-approve -var-file="envs/$ENV_NAME.tfvars"
+    - terraform apply -auto-approve -var-file="$VAR_FILE"
   when: manual
+  rules:
+    - if: "$CI_COMMIT_BRANCH == 'main'"
 
 terraform_destroy:
   stage: terraform_destroy
   tags:
     - aks-terraform-runner
   script:
-    - terraform destroy -auto-approve -var-file="envs/$ENV_NAME.tfvars"
+    - terraform destroy -auto-approve -var-file="$VAR_FILE""
   when: manual
+  dependencies:
+    - terraform_apply
