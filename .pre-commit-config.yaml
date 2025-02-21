@@ -1,7 +1,9 @@
 repos:
   - repo: https://github.com/antonbabenko/pre-commit-terraform
-    rev: v1.77.1  # Latest stable version
+    rev: v1.86.0  # Use the latest stable version
     hooks:
-      # - id: terraform_fmt            # Format Terraform files
+      - id: terraform_fmt
       - id: terraform_docs
-        args: ["markdown", "."]
+        args: ['--args=--output-file=README.md']
+        always_run: true
+        pass_filenames: false
